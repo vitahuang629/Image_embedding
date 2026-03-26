@@ -1,0 +1,25 @@
+# 系統目錄
+.venv
+__pycache__
+*.pyc
+
+# 開發、測試腳本
+main_test_for_local_use.py
+flask_app_test_for_local_use.py
+temp_check_qdrant.py
+temp_test_api.py
+test_api.py
+
+# 前端測試模板 (如果你想要排除的話)
+templates/index_test_for_local_use.html
+
+# 本機圖庫與資料庫（這些應該在容器執行時透過 main.py 從 S3 抓取重新建立）
+image_store/
+images/
+temp_images/
+
+# 其他
+.env
+.git
+.gitignore
+uv.lock

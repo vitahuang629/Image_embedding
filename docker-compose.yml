@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  image-embedding-api:
+    image: <aws_account_id>.dkr.ecr.<region>.amazonaws.com/image_embedding_api:latest
+    container_name: image-embedding-api
+    restart: always # 讓伺服器當機或重開機時自動重啟
+    ports:
+      - "1122:8000" # 將 AWS 主機的 1122 對應到容器內的 8000
+    env_file:
+      - .env # 確保你的 Portainer 有設定對應的環境變數
+    volumes:
+      # 這就是對應 -v $(pwd)... 的地方！
+      # 冒號前面是「AWS實體機器的絕對路徑」，冒號後面是「Docker裡的絕對路徑」
+      - /home/ubuntu/qdrant_data:/app/image_store

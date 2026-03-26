@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>醫美圖片語意搜尋系統</title>
+    <style>
+        body {
+            font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 25px;
+            border: none;
+            border-radius: 12px;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .result-item {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.2s;
+            background: #fff;
+        }
+
+        .result-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+
+        .result-info {
+            padding: 15px;
+        }
+
+        .score-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            background: #28a745;
+            color: white;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-bottom: 8px;
+        }
+
+        .ocr-text {
+            font-size: 0.85em;
+            color: #666;
+            height: 60px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            margin-top: 5px;
+        }
+
+        .filename {
+            font-size: 0.75em;
+            color: #999;
+            margin-top: 10px;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 5px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex-grow: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 25px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>醫美圖片語意搜尋系統</h1>
+
+    <div class="section">
+        <form action="/search" method="post" class="search-box">
+            <input type="text" name="query" placeholder="輸入關鍵字（例如：neo, 減脂, 臉部拉提...）"
+                value="{{ query if query else '' }}" required>
+            <button type="submit">搜尋</button>
+        </form>
+    </div>
+
+    {% if results %}
+    <div class="section">
+        <h2>搜尋結果 (共 {{ results|length }} 筆)</h2>
+        <div class="results">
+            {% for item in results %}
+            <div class="result-item">
+                <img src="/images/{{ item.path }}" alt="Result">
+                <div class="result-info">
+                    <div class="score-badge">相關度: {{ item.score }}</div>
+                    <div class="ocr-text" title="{{ item.ocr_text }}">
+                        {{ item.ocr_text }}
+                    </div>
+                    <div class="filename">{{ item.path }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% elif query %}
+    <div class="section">
+        <p>找不到與「{{ query }}」相關的結果。</p>
+    </div>
+    {% endif %}
+</body>
+
+</html>

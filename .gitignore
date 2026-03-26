@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.env
+
+# Local Test Files & Scripts
+flask_app_test_for_local_use.py
+main_test_for_local_use.py
+temp_check_qdrant.py
+temp_test_api.py
+
+# Images and Data
+images/
+image_store/
+*.png
